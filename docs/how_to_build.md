@@ -16,9 +16,26 @@
 * **C++17 対応のコンパイラ**
   * **Windows**: Visual Studio 2022 (「C++ によるデスクトップ開発」ワークロードを推奨)
   * **macOS**: Xcode 15 以上 (Command Line Tools を含む)
-  * **Linux**: Clang または GCC
+  * **Linux**: Clang または GCC (Ubuntu では `sudo apt install build-essential` 等で導入可能)
 * **CMake** (バージョン 3.22 以上)
+  * コマンドラインから手動ビルドを行うには、別途 `cmake` コマンドをインストールしておく必要があります。
+  * **Windows**: [CMake 公式サイトのダウンロードページ](https://cmake.org/download/) からインストーラーを入手してインストールしてください（インストール時に環境変数 `PATH` への追加を選択することを推奨します）。
+  * **macOS**: [CMake 公式サイトのダウンロードページ](https://cmake.org/download/) からダウンロードするか、Homebrew を使用して `brew install cmake` でインストールしてください。
+  * **Linux (Ubuntu)**: `sudo apt install cmake` を実行してインストールしてください。
 * **Git** (リポジトリのクローンおよび JUCE の取得に使用)
+
+### Linux (Ubuntu) 環境での必須依存パッケージ
+Ubuntu などの Linux 環境でビルドする場合は、上記ツールに加えて JUCE（GUI およびオーディオモジュール）のビルドに必要な開発用ライブラリを事前にインストールしてください。
+
+```bash
+sudo apt update
+sudo apt install -y \
+    libfreetype6-dev libfontconfig1-dev libasound2-dev \
+    libgl1-mesa-dev libx11-dev libxinerama-dev \
+    libxext-dev libxcursor-dev libxrandr-dev libxi-dev
+```
+
+*(※ 本プラグインでは Web ブラウザ機能および通信機能を使用しないため、`CMakeLists.txt` にて `JUCE_WEB_BROWSER=0` および `JUCE_USE_CURL=0` を指定しており、`webkit2gtk` や `gtk+-3.0` パッケージのインストールは不要です)*
 
 ---
 

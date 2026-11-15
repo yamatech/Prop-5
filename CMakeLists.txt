@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 project(Prop-5 VERSION 1.0.0)
 
-# JUCEのディレクトリを指定（環境に合わせて変更してください）
+# Specify the JUCE directory (adjust according to your environment)
 add_subdirectory(JUCE)
 
-# プラグインの定義（VST3フォーマット、シンセサイザーとして設定）
+# Plugin definition (configured as VST3/Standalone synthesizer)
 juce_add_plugin(Prop-5
     COMPANY_NAME "yamatech"
     PLUGIN_MANUFACTURER_CODE "Prop"
@@ -21,22 +21,27 @@ juce_add_plugin(Prop-5
 )
 
 # ==========================================================
-# JuceHeader.h を明示的に生成してインクルードパスを通す
+# Explicitly generate JuceHeader.h and add it to the include path
 juce_generate_juce_header(Prop-5)
 
-# Windows (MSVC) 環境での文字コード警告 (C4819) を抑制
+# Suppress character encoding warnings (C4819) on Windows (MSVC)
 if(MSVC)
     target_compile_options(Prop-5 PRIVATE /utf-8 /wd4819)
 endif()
 
-# VST2互換性チェックのエラーを回避（新規プラグインなので0を指定）
-target_compile_definitions(Prop-5 PUBLIC JUCE_VST3_CAN_REPLACE_VST2=0)
+# Avoid VST2 compatibility check errors (set to 0 for a new plugin)
+# Disable unused web browser and network features (avoids build errors due to GTK/WebKit and CURL dependencies on Linux)
+target_compile_definitions(Prop-5 PUBLIC 
+    JUCE_VST3_CAN_REPLACE_VST2=0
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+)
 # ==========================================================
 
-# C++17標準を指定
+# Specify C++17 standard
 target_compile_features(Prop-5 PUBLIC cxx_std_17)
 
-# ソースファイルの追加
+# Add source files
 target_sources(Prop-5 PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
@@ -50,7 +55,7 @@ target_sources(Prop-5 PRIVATE
     # Source/UI/KnobComponent.cpp
 )
 
-# JUCEモジュールのリンク
+# Link JUCE modules
 target_link_libraries(Prop-5 PRIVATE
     juce::juce_audio_basics
     juce::juce_audio_devices
@@ -67,11 +72,19 @@ target_link_libraries(Prop-5 PRIVATE
     juce::juce_dsp
 )
 
-# ヘッダ検索パスの追加
+# Add header search path
 target_include_directories(Prop-5 PRIVATE Source)
 
-# Windows環境での VST3 フォルダアイコン化の解除
-# (VST3フォルダ自体がカスタムアイコン化されるのを防ぎ、通常のフォルダ表示に戻す)
+# Fallback for Linux distributions that require CURL
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(CURL QUIET)
+    if(CURL_FOUND)
+        target_link_libraries(Prop-5 PRIVATE CURL::libcurl)
+    endif()
+endif()
+
+# Remove custom folder icon from the VST3 bundle on Windows
+# (Prevents the VST3 folder itself from having a custom icon, restoring normal folder appearance)
 if(WIN32)
     if(TARGET Prop-5_VST3)
         set(vst3_dir "${CMAKE_BINARY_DIR}/Prop-5_artefacts/$<CONFIG>/VST3/Prop-5.vst3")

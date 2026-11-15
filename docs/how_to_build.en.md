@@ -16,9 +16,26 @@ To build this project, the following tools must be installed on your system in a
 * **C++17 Compatible Compiler**
   * **Windows**: Visual Studio 2022 (with "Desktop development with C++" workload)
   * **macOS**: Xcode 15 or higher (including Command Line Tools)
-  * **Linux**: Clang or GCC
+  * **Linux**: Clang or GCC (on Ubuntu, installable via `sudo apt install build-essential`)
 * **CMake** (version 3.22 or higher)
+  * For manual command-line builds, the `cmake` command must be installed separately.
+  * **Windows**: Download and install it from the [CMake Official Download Page](https://cmake.org/download/) (adding CMake to the system `PATH` during installation is recommended).
+  * **macOS**: Download from the [CMake Official Download Page](https://cmake.org/download/) or install via Homebrew (`brew install cmake`).
+  * **Linux (Ubuntu)**: Install it by running `sudo apt install cmake`.
 * **Git** (used for cloning the repository and retrieving JUCE)
+
+### Required Dependencies on Linux (Ubuntu)
+When building on Linux (such as Ubuntu), please install the development libraries required by JUCE (for GUI and audio modules) in addition to the tools above:
+
+```bash
+sudo apt update
+sudo apt install -y \
+    libfreetype6-dev libfontconfig1-dev libasound2-dev \
+    libgl1-mesa-dev libx11-dev libxinerama-dev \
+    libxext-dev libxcursor-dev libxrandr-dev libxi-dev
+```
+
+*(Note: Since this plugin does not use web browser or network features, `JUCE_WEB_BROWSER=0` and `JUCE_USE_CURL=0` are configured in `CMakeLists.txt`, so installing `webkit2gtk` or `gtk+-3.0` packages is not required.)*
 
 ---
 
