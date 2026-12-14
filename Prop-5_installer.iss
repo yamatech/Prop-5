@@ -4,7 +4,7 @@
 [Setup]
 ; アプリケーションの基本情報
 AppName=Prop-5
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=yamatech
 AppPublisherURL=https://github.com/yamatech/Prop-5
 AppSupportURL=https://github.com/yamatech/Prop-5
@@ -21,7 +21,7 @@ LicenseFile=LICENSE
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir=installer_output
-OutputBaseFilename=Prop-5_v1.0.0_Setup
+OutputBaseFilename=Prop-5_v1.0.1_Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

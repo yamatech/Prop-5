@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Prop-5 VERSION 1.0.0)
+project(Prop-5 VERSION 1.0.1)
 
 # Specify the JUCE directory (adjust according to your environment)
 add_subdirectory(JUCE)
