@@ -350,7 +350,7 @@ inline std::vector<Preset> getFactoryPresets()
     syncHard.parameters["osc_sync"] = 1.0f;
     syncHard.parameters["osc_a_saw"] = 1.0f;
     syncHard.parameters["osc_b_saw"] = 1.0f;
-    syncHard.parameters["osc_b_freq"] = 2.5f;
+    syncHard.parameters["osc_b_freq"] = 2.0f;
     syncHard.parameters["mix_osc_a"] = 0.8f;
     syncHard.parameters["mix_osc_b"] = 0.0f;
     syncHard.parameters["vcf_cutoff"] = 2000.0f;
